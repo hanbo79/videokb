@@ -1,0 +1,58 @@
+name: 内测反馈 / Bug
+description: 报告安装、处理或搜索问题，或提交使用建议
+title: "[反馈] "
+labels: ["feedback"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢参与内测！请尽量按下面的项目填写，方便定位问题。
+        提交前请勿粘贴个人隐私信息；日志可截取 `data/api.log` 末尾内容。
+  - type: input
+    id: windows
+    attributes:
+      label: Windows 版本与内存
+      description: 例如 Windows 11 64 位 / 16GB
+      placeholder: Windows 11 64 位 / 16GB
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 在哪一步遇到问题
+      options:
+        - 解压或启动（start.bat）
+        - 页面打不开或端口占用
+        - 扫描 / 导入视频
+        - 语音识别处理
+        - 搜索或跳转播放
+        - 停止 / 重启 / 数据保留
+        - 使用建议或其他
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 问题描述
+      description: 做了什么、期望什么、实际发生了什么；有截图更好
+      placeholder: 我把视频放进 videos/ 后双击 start.bat，浏览器没有自动打开……
+    validations:
+      required: true
+  - type: input
+    id: video
+    attributes:
+      label: 视频情况（可选）
+      description: 视频时长、格式、是否有音轨；处理用了多久
+      placeholder: 45 分钟 mp4，有音轨，处理约 6 分钟
+  - type: input
+    id: search
+    attributes:
+      label: 搜索词与命中情况（可选）
+      description: 搜了什么词，前几条结果里有没有你要找的那一段
+      placeholder: 搜“缓冲”，前 3 条没有找到 1:06 那一段
+  - type: textarea
+    id: log
+    attributes:
+      label: 日志或截图（可选）
+      description: 可粘贴 data/api.log 末尾几十行，或拖入截图
+      render: text
