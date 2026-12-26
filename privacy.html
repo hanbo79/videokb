@@ -27,7 +27,7 @@
 <body>
 <div class="wrap">
   <h1>隐私政策与数据流向说明</h1>
-  <p class="muted">适用产品：泽珀 Zepora（Windows 便携版）　版本：v0.1.0-beta.1　更新日期：2026-12-24　运营者：个人开发者</p>
+  <p class="muted">适用产品：泽珀 Zepora（Windows 便携版）　版本：v0.2.0-beta.19　更新日期：2026-12-26　运营者：个人开发者</p>
 
   <div class="box">
     <strong>一句话说明：</strong>本软件在你的电脑本地运行，不收集、不上传你的视频、音频、字幕或搜索记录；不需要注册账号；没有统计 SDK、没有广告 SDK、没有崩溃上报。
@@ -36,17 +36,17 @@
   <h2>1. 我们处理哪些数据，存在哪里</h2>
   <table>
     <tr><th>数据</th><th>来源</th><th>存放位置</th><th>是否离开本机</th></tr>
-    <tr><td>你导入的视频原文件</td><td>你放入 <code>videos/</code> 目录的文件</td><td>仍在 <code>videos/</code>（软件只读取，不修改原文件）</td><td>否</td></tr>
+    <tr><td>你导入的视频原文件</td><td>你在「扫描目录」中添加的一个或多个文件夹及其子目录（默认 <code>videos/</code>）</td><td>仍在原文件夹（软件只读取，不复制、不修改原文件）</td><td>否</td></tr>
     <tr><td>提取出的音轨（WAV）</td><td>软件用 FFmpeg 从视频中提取</td><td><code>data/derived/audio/</code></td><td>否</td></tr>
-    <tr><td>语音识别出的文字、时间戳、搜索片段</td><td>内置 faster-whisper 模型在本机计算</td><td><code>data/pg/</code>（本地 PostgreSQL 数据库）</td><td>否</td></tr>
-    <tr><td>视频元数据（时长、分辨率、码率等）</td><td>软件用 FFprobe 读取</td><td><code>data/pg/</code></td><td>否</td></tr>
-    <tr><td>程序运行日志</td><td>软件自身输出</td><td><code>data/api.log</code>、<code>data/pg.log</code></td><td>否</td></tr>
+    <tr><td>语音识别出的文字、时间戳、搜索片段</td><td>faster-whisper 模型在本机计算</td><td><code>data/zepora.db</code>（本地 SQLite 单文件数据库）</td><td>否</td></tr>
+    <tr><td>视频元数据（时长、分辨率、码率等）</td><td>软件用 FFprobe 读取</td><td><code>data/zepora.db</code></td><td>否</td></tr>
+    <tr><td>程序运行日志</td><td>软件自身输出</td><td><code>data/api.log</code></td><td>否</td></tr>
   </table>
 
   <h2>2. 网络行为（数据流向）</h2>
   <ul>
-    <li>本地服务只监听 <code>127.0.0.1:8010</code>（网页界面/接口）与 <code>127.0.0.1:55432</code>（数据库），仅本机可访问，默认不对局域网或公网开放。</li>
-    <li>语音识别模型 <code>faster-whisper-small</code> 已随安装包内置，导入、处理、搜索全程不需要联网。</li>
+    <li>本地服务只监听 <code>127.0.0.1:8010</code>（网页界面/接口），仅本机可访问，默认不对局域网或公网开放；本地数据库为 SQLite 单文件（<code>data/zepora.db</code>），无独立数据库进程或端口。</li>
+    <li>语音识别模型与主程序分离，不随主程序压缩包分发。只有你主动点击「下载」模型时，软件才会从模型下载地址（默认 <code>zepora.cn/models/</code>）获取模型包；你也可以选择「导入本地模型包」，导入后导入、处理、搜索全程不需要联网。</li>
     <li>本版本<strong>不包含</strong>任何自动更新、遥测、统计、广告、云同步、云多模态或崩溃上报功能，软件不会主动向任何外部服务器发送数据。</li>
     <li>当你主动点击官网下载链接或打开外部网页时，由你的浏览器按对应网站的政策处理，与本软件无关。</li>
   </ul>
@@ -57,12 +57,12 @@
   <h2>4. 数据删除</h2>
   <ul>
     <li>先双击 <code>stop.bat</code> 停止服务；</li>
-    <li>删除整个程序文件夹即可清除全部视频、音轨、索引与日志；</li>
+    <li>删除整个程序文件夹即可清除音轨、索引与日志；你放在其他文件夹的原视频不会被删除，如需清除请自行删除原视频。</li>
     <li>软件不写注册表、不安装系统服务，删除后无残留。</li>
   </ul>
 
   <h2>5. 第三方组件</h2>
-  <p>本软件内置 Python、FastAPI、PostgreSQL + pgvector、FFmpeg、faster-whisper（含 OpenAI Whisper small 模型）、OpenCC 等开源组件，它们均在本机运行，不包含数据上传逻辑。各组件的许可文件见安装目录 <code>runtime/</code> 下对应位置。</p>
+  <p>本软件内置 Python、FastAPI、SQLite、FFmpeg（LGPL 构建）、faster-whisper（语音模型独立下载或导入）、OpenCC 等开源组件，它们均在本机运行，不包含数据上传逻辑。各组件的许可文件见安装目录 <code>runtime/</code> 下对应位置。</p>
 
   <h2>6. 未成年人保护</h2>
   <p>本软件为本地效率工具，不面向未成年人收集任何个人信息。</p>

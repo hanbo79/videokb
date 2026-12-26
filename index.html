@@ -30,10 +30,13 @@
   .btn.secondary { background: transparent; border:1px solid var(--line); color: var(--text); font-weight:500; }
   .meta { color: var(--muted); font-size: 13px; margin-top: 14px; }
   .demo { background: var(--panel); border:1px solid var(--line); border-radius: 14px; padding: 12px; margin: 12px 0 48px; }
-  .shots { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .shots { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
   .shots img { width:100%; border-radius: 10px; border:1px solid var(--line); display:block; }
+  .shots figure { margin:0; }
+  .shots figcaption { color: var(--muted); font-size: 12px; margin-top: 6px; }
   section { padding: 36px 0; border-top: 1px solid var(--line); }
   h2 { font-size: 26px; margin: 0 0 18px; }
+  h3 { margin: 26px 0 10px; }
   .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
   .card { background: var(--panel); border:1px solid var(--line); border-radius: 12px; padding: 18px; }
   .card h3 { margin: 0 0 8px; font-size: 17px; }
@@ -42,7 +45,7 @@
   .step { background: var(--panel); border:1px solid var(--line); border-radius: 12px; padding: 16px 18px 16px 58px; position:relative; }
   .step::before { counter-increment: step; content: counter(step); position:absolute; left:18px; top:16px; width:26px; height:26px; border-radius:50%; background:var(--primary); color:#fff; font-weight:700; text-align:center; line-height:26px; font-size:14px; }
   .note { background:#1b1a12; border:1px solid #3a3418; border-radius: 10px; padding: 14px 16px; color:#e6d8a8; font-size:14px; }
-  code { background:#11141c; border:1px solid var(--line); padding:1px 6px; border-radius:5px; font-size: 13px; }
+  code { background:#11141c; border:1px solid var(--line); padding:1px 6px; border-radius:5px; font-size: 13px; word-break: break-all; }
   details { background: var(--panel); border:1px solid var(--line); border-radius: 10px; padding: 12px 16px; margin-bottom: 10px; }
   summary { cursor:pointer; font-weight:600; }
   details p { color: var(--muted); margin: 10px 0 0; }
@@ -50,6 +53,7 @@
   table { width:100%; border-collapse: collapse; font-size: 14px; }
   th, td { border-bottom:1px solid var(--line); padding: 10px 8px; text-align:left; vertical-align: top; }
   th { color: var(--muted); font-weight:500; }
+  ul { color: var(--muted); font-size: 14px; }
 </style>
 </head>
 <body>
@@ -71,11 +75,11 @@
       <a class="btn" href="#download">免费下载 Windows 版</a>
       <a class="btn secondary" href="#how">先看看怎么用</a>
     </div>
-    <div class="meta">v0.1.0-beta.1 · Windows 10/11 64 位 · 约 362MB · 本地运行，不上传视频</div>
+    <div class="meta">v0.2.0-beta.19 · Windows 10/11 64 位 · 主程序约 151MB（语音模型另选，约 33–202MB）· 本地运行，不上传视频</div>
   </div>
 
   <div class="demo">
-    <img src="assets/demo.gif" alt="导入视频、输入关键词“缓冲”、点击结果跳到 1:06" style="width:100%;border-radius:10px;display:block;">
+    <img src="assets/demo.gif" alt="展开视频目录、输入关键词“缓冲”、点击结果跳到 1:06、选择语音模型与导出数据" style="width:100%;border-radius:10px;display:block;">
   </div>
 
   <section id="why">
@@ -83,8 +87,10 @@
     <div class="grid">
       <div class="card"><h3>搜台词，不是搜文件名</h3><p>自动识别视频里说过的每一句话，输入关键词就能找到它出现在第几分钟第几秒。</p></div>
       <div class="card"><h3>点一下，跳到那一刻</h3><p>结果直接给出时间点，点击后播放器自动定位并播放，不用手动拖进度条。</p></div>
-      <div class="card"><h3>本地处理，不上传</h3><p>视频、语音识别、索引全部在你的电脑上完成；服务只监听本机，断网也能用。</p></div>
-      <div class="card"><h3>自己的视频自己管</h3><p>原视频和索引都在你的硬盘里，删掉文件夹就彻底清除，没有云端副本。</p></div>
+      <div class="card"><h3>本地处理，不上传</h3><p>视频、语音识别、索引全部在你的电脑上完成；服务只监听本机，模型装好后断网也能用。</p></div>
+      <div class="card"><h3>自己的视频自己管</h3><p>添加任意本地文件夹（含子目录），视频就地读取、不复制不移动；原视频和索引都在你的硬盘里，删掉文件夹就彻底清除。</p></div>
+      <div class="card"><h3>语音模型自己选</h3><p>主程序更轻，语音模型在界面里按需下载或导入本地模型包（small / base / tiny），只有你点「下载」时才联网。</p></div>
+      <div class="card"><h3>数据随时带走</h3><p>基础数据导出免费、不锁数据：带时间戳的 SRT / VTT / TXT 字幕，或 JSON / CSV 结构化数据。</p></div>
     </div>
   </section>
 
@@ -102,54 +108,97 @@
   <section id="shots">
     <h2>界面实拍</h2>
     <div class="shots">
-      <img src="assets/screenshots/01-library.png" alt="视频库与播放器：左侧是导入的视频，右侧是播放器和搜索框">
-      <img src="assets/screenshots/02-search.png" alt="搜索“缓冲”：返回 3 条结果，标出命中位置和时间段">
-      <img src="assets/screenshots/03-jump.png" alt="点击结果后，播放器自动跳到 1:06 对应的画面">
+      <figure>
+        <img src="assets/screenshots/01-library.png" alt="视频目录与播放器：左侧展开的文件夹里列出视频文件，右侧是播放器和搜索框">
+        <figcaption>添加任意本地文件夹，展开即见视频文件；勾选后可批量处理或重新处理</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/screenshots/02-search.png" alt="搜索“缓冲”：返回 3 条结果，标出命中位置和时间段">
+        <figcaption>搜“缓冲”：结果标出命中位置和时间段</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/screenshots/03-jump.png" alt="点击结果后，播放器自动跳到 1:06 对应的画面">
+        <figcaption>点击结果，播放器自动跳到 1:06 对应的画面</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/screenshots/04-models.png" alt="选择语音模型面板：small 推荐、base、tiny，可下载或导入本地模型包">
+        <figcaption>语音模型在界面内按需下载，或导入已下载的模型包 zip</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/screenshots/05-export.png" alt="导出数据面板：当前视频或全部视频，导出 SRT、VTT、TXT、JSON、CSV">
+        <figcaption>基础数据导出：SRT / VTT / TXT / JSON / CSV，免费不锁数据</figcaption>
+      </figure>
     </div>
-    <p class="meta">截图来自 v0.1.0-beta.1 便携版真实界面，演示视频为软件生成的示例培训录像。</p>
+    <p class="meta">截图来自 v0.2.0-beta.19 便携版真实界面，演示视频为软件生成的示例培训录像。</p>
   </section>
 
   <section id="how">
-    <h2>三步用起来</h2>
+    <h2>四步用起来</h2>
     <div class="steps">
-      <div class="step"><strong>下载并解压</strong>：解压到空间较大的盘（建议 D 盘），无需安装 Python / Docker / 数据库。</div>
-      <div class="step"><strong>把视频放进 <code>videos</code> 文件夹</strong>：支持 mp4、mkv、mov 等常见格式。</div>
-      <div class="step"><strong>双击 <code>start.bat</code></strong>：浏览器自动打开页面，点「扫描目录」→「开始处理」→ 搜索关键词 → 点击结果跳转。</div>
+      <div class="step"><strong>下载并解压</strong>：解压到空间较大的盘（建议 D 盘），主程序约 151MB，无需安装 Python / Docker / 数据库 / FFmpeg。</div>
+      <div class="step"><strong>双击 <code>start.bat</code>，选择语音模型</strong>：浏览器自动打开页面。推荐 <code>small</code>（约 202MB），也可选 <code>base</code>（约 61MB）或 <code>tiny</code>（约 33MB）；下载慢时可到下方下载模型包，再在界面里「导入本地模型包」。</div>
+      <div class="step"><strong>添加视频目录</strong>：点左上「添加目录」选择存放视频的文件夹（可添加多个），展开即可看到目录及子目录里的视频；勾选后点「处理选中」，或单条点「开始处理」。</div>
+      <div class="step"><strong>搜索并跳转</strong>：输入关键词，点击结果直接跳到那一刻；底部状态栏显示处理进度。已完成视频支持「重新处理」，处理期间旧内容仍可搜索。</div>
     </div>
-    <p class="meta">语音识别在 CPU 上运行，约 7–8 倍速（1 小时视频约 8 分钟）。首次处理不需要联网。</p>
+    <p class="meta">语音识别在 CPU 上运行，约 7–8 倍速（1 小时视频约 8 分钟）。模型就绪后，处理、搜索与导出全程离线。</p>
   </section>
 
   <section id="download">
     <h2>下载</h2>
     <div class="note">
-      当前为 <strong>v0.1.0-beta.1 内测版</strong>：暂未做代码签名，Windows 可能提示“未知发布者 / 已保护你的电脑”，请点击「更多信息」→「仍要运行」。
+      当前为 <strong>v0.2.0-beta.19 内测版</strong>：主程序约 151MB，语音模型单独选择下载或导入；暂未做代码签名，Windows 可能提示“未知发布者 / 已保护你的电脑”，请点击「更多信息」→「仍要运行」。
       内测版优先面向反馈问题的种子用户，功能会持续更新。
     </div>
     <p style="margin-top:18px;">
       <a class="btn" href="https://github.com/hanbo79/videokb/releases/latest">从 GitHub Releases 下载</a>
       <a class="btn secondary" href="#mirror">网盘镜像</a>
+      <a class="btn secondary" href="#models">语音模型包</a>
     </p>
-    <p class="meta" id="mirror">网盘镜像：<a href="https://pan.baidu.com/s/1xBt-LiWfUJnYjcBzb479QA?pwd=c6ew">百度网盘</a>（提取码：<code>c6ew</code>，长期有效，与 GitHub 上的文件相同）</p>
-    <h3 style="margin-top:26px;">v0.1.0-beta.1 更新内容</h3>
-    <ul style="color:var(--muted);font-size:14px;">
-      <li>首个 Windows 便携版：内置 Python、PostgreSQL + pgvector、本地语音识别（faster-whisper small int8 模型）、PyAV（内置 FFmpeg 库），解压即用。</li>
-      <li>支持扫描 videos 目录、导入去重、语音识别、按句切片、关键词搜索、点击结果跳到时间点。</li>
-      <li>全部本地运行，服务仅监听 127.0.0.1:8010。</li>
-      <li>已知限制：仅支持按语音识别文本做关键词搜索（同义改写与画面文字搜索在后续版本提供）；暂不支持多用户与手机访问。</li>
+    <p class="meta">主程序包：<code>Zepora-v0.2.0-beta.19-win-x64.zip</code>（约 151MB，解压后约 0.5GB）。</p>
+    <p class="meta" id="mirror">网盘镜像：<a href="https://pan.baidu.com/s/1xBt-LiWfUJnYjcBzb479QA?pwd=c6ew">百度网盘</a>（提取码：<code>c6ew</code>，长期有效；同步可能略有延迟，版本与校验和请以 GitHub Releases 为准）。</p>
+
+    <h3 id="models">语音模型包（与主程序分开下载）</h3>
+    <table>
+      <tr><th>模型</th><th>说明</th><th>大小</th><th>下载</th></tr>
+      <tr><td><code>small</code>（推荐）</td><td>中文识别效果好，默认推荐；适合大多数用户</td><td>约 202MB</td><td><a href="https://zepora.cn/models/Zepora-model-small-int8-v1.zip">Zepora-model-small-int8-v1.zip</a></td></tr>
+      <tr><td><code>base</code></td><td>体积更小、速度更快，中文准确率略低于 small</td><td>约 61MB</td><td><a href="https://zepora.cn/models/Zepora-model-base-int8-v1.zip">Zepora-model-base-int8-v1.zip</a></td></tr>
+      <tr><td><code>tiny</code>（不推荐）</td><td>体积最小、速度最快，中文识别效果明显较弱，仅建议低配置设备试用</td><td>约 33MB</td><td><a href="https://zepora.cn/models/Zepora-model-tiny-int8-v1.zip">Zepora-model-tiny-int8-v1.zip</a></td></tr>
+    </table>
+    <p class="meta">也可以在软件界面点「语音模型」直接下载（支持断点续传与进度显示）；已下载 zip 的用户可在界面点「导入本地模型包」。模型下载地址默认为 <code>https://zepora.cn/models/</code>，文件同时备份在 <a href="https://github.com/hanbo79/videokb/releases/tag/models-v1">GitHub Release（models-v1）</a>。</p>
+
+    <h3>v0.2.0-beta.19 更新内容</h3>
+    <ul>
+      <li><strong>视频目录界面定版</strong>：左侧树形目录可添加多个本地文件夹（含子目录），视频就地读取、不复制不移动；展开即见视频文件，支持勾选 / 全选 / 全取消后批量处理，单条可「开始处理 / 重新处理」。</li>
+      <li><strong>语音模型拆分</strong>：主程序瘦身至约 151MB；界面内提供 small / base / tiny 选择，支持下载（断点续传）、导入本地模型包（带上传进度与校验解压状态）与模型切换；未安装模型时不允许开始处理。</li>
+      <li><strong>本地数据库与处理链路</strong>：改用 SQLite 单文件数据库（<code>data/zepora.db</code>），移除 PostgreSQL / pgvector / PyAV，内置独立 LGPL FFmpeg；长视频按 5 分钟分片流式转写，降低内存占用。</li>
+      <li><strong>底部处理进度状态栏</strong>：显示当前阶段、百分比、分段、排队数与耗时；已完成视频支持原子「重新处理」，失败保留原知识库，期间旧内容仍可搜索。</li>
+      <li><strong>基础数据导出</strong>：SRT / VTT / TXT / JSON / CSV，按当前视频或全部视频导出，免费不锁数据。</li>
+      <li><strong>本地与浏览器</strong>：全部本地运行，服务仅监听 127.0.0.1:8010；主力支持 Windows 10/11 的 Edge / Chrome（Chromium 90+），Firefox 未正式验证，不支持 IE；MP4（H.264/AAC）原生播放，HEVC 取决于系统解码扩展。</li>
+      <li><strong>已知限制</strong>：仍只按语音识别文本做关键词匹配（同义改写与画面文字搜索后续提供）；暂不支持字幕轨导入、多用户与手机访问；未做代码签名。</li>
     </ul>
+    <p class="meta">此前版本 v0.1.0-beta.1 为内置模型的 362MB 完整包，可在 <a href="https://github.com/hanbo79/videokb/releases">Releases 历史版本</a>查看。</p>
+
     <h3>校验和（SHA256）</h3>
-    <p class="meta"><code>b7d5388ab77329094f2dee3c7f3f05a6958e4dd90135891e6f1fa80e60b4a9cb</code><br>
-    可在 PowerShell 用 <code>Get-FileHash 文件名 -Algorithm SHA256</code> 校验，结果应与上面一致。</p>
+    <p class="meta">
+      主程序：<code>bbe96c02f57de6cc3b9f8451eb2d25f7dbbe73de1eb33c3f07e06e8a2c943ee3</code>（<code>Zepora-v0.2.0-beta.19-win-x64.zip</code>）<br>
+      模型 small：<code>3e84374e20dc63f40031b14491a6710c40e0cb992cafa0b36951623db91b1def</code><br>
+      模型 base：<code>ca6c44684cd225591c006f060f12bb7758e46db185e292482d2514ba47b8c228</code><br>
+      模型 tiny：<code>e6d4432f7e786c9813e0ffbe86c822b83b9dfa243f252636fa01f9dc5331022c</code><br>
+      可在 PowerShell 用 <code>Get-FileHash 文件名 -Algorithm SHA256</code> 校验，结果应与上面一致；软件内导入或下载模型时也会自动校验。
+    </p>
   </section>
 
   <section id="faq">
     <h2>常见问题</h2>
-    <details><summary>视频会被上传吗？</summary><p>不会。视频、语音识别、索引都在你的电脑上完成，程序不会把视频或文字发送到任何服务器。详见 <a href="privacy.html">隐私政策与数据流向说明</a>。</p></details>
-    <details><summary>需要联网吗？</summary><p>不需要。语音识别模型已随安装包内置，断网也能完成导入、处理和搜索。</p></details>
-    <details><summary>支持多长的视频？</summary><p>没有硬性时长限制，但 CPU 识别约 7–8 倍速，1 小时视频约 8 分钟，建议一次处理少量视频。</p></details>
+    <details><summary>视频会被上传吗？</summary><p>不会。视频、语音识别、索引都在你的电脑上完成，程序不会把视频或文字发送到任何服务器。只有你主动点击下载语音模型时才会访问下载地址。详见 <a href="privacy.html">隐私政策与数据流向说明</a>。</p></details>
+    <details><summary>需要联网吗？</summary><p>只有第一次安装语音模型时需要联网（在界面点「下载」，或手动下载模型包后导入）。模型就绪后，导入、处理、搜索与导出全程离线可用。</p></details>
+    <details><summary>该选哪个语音模型？</summary><p>推荐 <code>small</code>（约 202MB，中文识别效果最好）；内存较小或想更快可用 <code>base</code>（约 61MB，准确率略低）；<code>tiny</code>（约 33MB）中文效果明显较弱，仅建议低配置设备试用。界面里可以随时下载其它模型并切换。</p></details>
+    <details><summary>视频放在哪里？会复制我的视频吗？</summary><p>放在任意本地文件夹即可，点「添加目录」选择它（可添加多个）。软件只原地读取视频文件，不复制、不移动、不修改原文件；扫描与读取包含子目录。</p></details>
+    <details><summary>支持哪些视频和浏览器？</summary><p>支持 mp4、mkv、mov 等常见格式（通过随包 FFmpeg 读取），无音轨的视频无法识别会标记。请使用 Windows 10/11 64 位与 Edge / Chrome（Chromium 90+）；Firefox 未正式验证，不支持 IE 旧内核。MP4（H.264/AAC）可直接播放，HEVC 取决于系统解码扩展。</p></details>
+    <details><summary>支持多长的视频？</summary><p>没有硬性时长限制。CPU 识别约 7–8 倍速，1 小时视频约 8 分钟；长视频会按 5 分钟分片处理并在底部状态栏显示进度，建议先少量试用。</p></details>
     <details><summary>为什么搜不到同义词？</summary><p>当前版本按识别出的原文字做关键词匹配，请尽量输入视频里实际说过的词。同义改写检索、画面文字识别会在后续版本加入。</p></details>
     <details><summary>提示“Windows 已保护你的电脑”怎么办？</summary><p>内测版暂未做代码签名，点击「更多信息」→「仍要运行」即可。</p></details>
-    <details><summary>怎么卸载？</summary><p>先双击 stop.bat 停止服务，再删除整个文件夹即可，不写注册表、不装系统服务。</p></details>
+    <details><summary>怎么卸载？</summary><p>先双击 <code>stop.bat</code> 停止服务，再删除整个文件夹即可，不写注册表、不装系统服务。你添加目录里的原视频不会被删除。</p></details>
   </section>
 
   <footer>

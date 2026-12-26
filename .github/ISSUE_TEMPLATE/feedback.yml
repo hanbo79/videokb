@@ -23,9 +23,11 @@ body:
       options:
         - 解压或启动（start.bat）
         - 页面打不开或端口占用
-        - 扫描 / 导入视频
-        - 语音识别处理
+        - 语音模型下载 / 导入
+        - 添加视频目录 / 勾选 / 导入视频
+        - 语音识别处理 / 重新处理
         - 搜索或跳转播放
+        - 导出数据
         - 停止 / 重启 / 数据保留
         - 使用建议或其他
     validations:
@@ -35,7 +37,7 @@ body:
     attributes:
       label: 问题描述
       description: 做了什么、期望什么、实际发生了什么；有截图更好
-      placeholder: 我把视频放进 videos/ 后双击 start.bat，浏览器没有自动打开……
+      placeholder: 我把添加视频目录后双击 start.bat，浏览器没有自动打开……
     validations:
       required: true
   - type: input
