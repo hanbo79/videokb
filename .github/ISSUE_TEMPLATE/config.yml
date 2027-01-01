@@ -1,5 +1,11 @@
-blank_issues_enabled: true
+blank_issues_enabled: false
 contact_links:
+  - name: 帮助与反馈（使用帮助、常见问题排查）
+    url: https://zepora.cn/help.html
+    about: 先看这里：快速上手、常见故障排查、反馈需要附带的信息
   - name: 官网（下载与演示）
     url: https://zepora.cn/
     about: 查看演示、系统要求、隐私说明和最新下载地址
+  - name: 邮件反馈与模板（无需 GitHub 账号）
+    url: https://zepora.cn/help.html#feedback
+    about: 不方便使用 GitHub 时可发邮件 support@zepora.cn，页面上有可复制的反馈模板与需附带的信息

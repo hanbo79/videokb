@@ -1,23 +1,31 @@
-name: 内测反馈 / Bug
-description: 报告安装、处理或搜索问题，或提交使用建议
-title: "[反馈] "
-labels: ["feedback"]
+name: 问题反馈 / Bug
+description: 报告安装、启动、处理、搜索、导出等过程中遇到的问题
+title: "[问题] "
+labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        感谢参与内测！请尽量按下面的项目填写，方便定位问题。
-        提交前请勿粘贴个人隐私信息；日志可截取 `data/api.log` 末尾内容。
+        感谢反馈！请尽量按下面的项目填写，方便定位问题。
+        提交前请先看[帮助与反馈](https://zepora.cn/help.html)；请勿粘贴个人隐私信息；日志可截取 `data/api.log` 末尾内容（删除私人路径后粘贴）。
   - type: input
-    id: windows
+    id="windows"
     attributes:
       label: Windows 版本与内存
       description: 例如 Windows 11 64 位 / 16GB
       placeholder: Windows 11 64 位 / 16GB
     validations:
       required: true
+  - type: input
+    id="version"
+    attributes:
+      label: 软件版本
+      description: 界面顶部显示的版本号，或解压目录内 VERSION 文件
+      placeholder: v0.2.0-beta.19
+    validations:
+      required: true
   - type: dropdown
-    id: stage
+    id="stage"
     attributes:
       label: 在哪一步遇到问题
       options:
@@ -29,32 +37,42 @@ body:
         - 搜索或跳转播放
         - 导出数据
         - 停止 / 重启 / 数据保留
-        - 使用建议或其他
+        - 其他
     validations:
       required: true
   - type: textarea
-    id: detail
+    id="detail"
     attributes:
       label: 问题描述
       description: 做了什么、期望什么、实际发生了什么；有截图更好
-      placeholder: 我把添加视频目录后双击 start.bat，浏览器没有自动打开……
+      placeholder: 我添加视频目录后双击 start.bat，浏览器没有自动打开……
     validations:
       required: true
+  - type: textarea
+    id="steps"
+    attributes:
+      label: 复现步骤
+      description: 按顺序写出如何复现；如果每次都出现或偶发也请说明
+      placeholder: |
+        1. 解压并双击 start.bat
+        2. 导入 tiny 模型包
+        3. 添加目录并勾选视频处理
+        4. 处理到 30% 后失败
   - type: input
-    id: video
+    id="video"
     attributes:
       label: 视频情况（可选）
       description: 视频时长、格式、是否有音轨；处理用了多久
       placeholder: 45 分钟 mp4，有音轨，处理约 6 分钟
   - type: input
-    id: search
+    id="search"
     attributes:
       label: 搜索词与命中情况（可选）
       description: 搜了什么词，前几条结果里有没有你要找的那一段
       placeholder: 搜“缓冲”，前 3 条没有找到 1:06 那一段
   - type: textarea
-    id: log
+    id="log"
     attributes:
       label: 日志或截图（可选）
-      description: 可粘贴 data/api.log 末尾几十行，或拖入截图
+      description: 可粘贴 data/api.log 末尾几十行，或拖入截图；请先删除个人路径与敏感信息
       render: text

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>帮助与反馈 — 泽珀 Zepora</title>
+<meta name="description" content="泽珀 Zepora 使用帮助、常见问题排查与问题/需求反馈方式：GitHub Issues 或邮件 support@zepora.cn。">
+<link rel="canonical" href="https://zepora.cn/help.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="泽珀 Zepora">
+<meta property="og:title" content="帮助与反馈 — 泽珀 Zepora">
+<meta property="og:url" content="https://zepora.cn/help.html">
+<style>
+  body { margin:0; background:#0f1117; color:#e8eaf0; font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif; line-height:1.8; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 40px 20px 70px; }
+  h1 { font-size: 28px; margin-bottom: 6px; }
+  h2 { font-size: 20px; margin-top: 34px; border-top:1px solid #272b38; padding-top: 22px; }
+  h3 { font-size: 16px; margin-top: 20px; color:#f0f2f7; }
+  p, li { color:#c9cfdb; }
+  .muted { color:#9aa3b2; font-size: 13px; }
+  code { background:#11141c; border:1px solid #272b38; padding:1px 6px; border-radius:5px; font-size:13px; }
+  a { color:#9db2ff; }
+  table { width:100%; border-collapse:collapse; font-size:14px; margin: 12px 0; }
+  th, td { border:1px solid #272b38; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#181b24; }
+  table th:first-child, table td:first-child { white-space:nowrap; }
+  .box { background:#181b24; border:1px solid #272b38; border-radius:10px; padding:14px 16px; margin: 14px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:14px; margin: 14px 0; }
+  .card { background:#181b24; border:1px solid #272b38; border-radius:10px; padding:14px 16px; }
+  .card h3 { margin-top:0; }
+  .btn { display:inline-block; background:#2f4fe0; color:#fff; text-decoration:none; padding:8px 14px; border-radius:8px; font-size:14px; margin:4px 6px 4px 0; }
+  .btn.secondary { background:#181b24; border:1px solid #3a4156; color:#e8eaf0; }
+  pre { background:#11141c; border:1px solid #272b38; border-radius:8px; padding:12px 14px; overflow:auto; font-size:13px; color:#c9cfdb; white-space:pre-wrap; }
+  nav.top { margin-bottom: 22px; font-size: 14px; }
+  nav.top a { margin-right: 14px; text-decoration:none; }
+  details { background:#181b24; border:1px solid #272b38; border-radius:8px; padding:10px 14px; margin: 8px 0; }
+  summary { cursor:pointer; color:#e8eaf0; font-weight:600; }
+  details p, details ul { margin: 8px 0 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <a href="index.html">← 返回首页</a>
+    <a href="index.html#download">下载</a>
+    <a href="index.html#faq">常见问题</a>
+    <a href="privacy.html">隐私政策</a>
+    <a href="eula.html">用户协议</a>
+  </nav>
+
+  <h1>帮助与反馈</h1>
+  <p class="muted">适用产品：泽珀 Zepora Windows 便携版（当前 v0.2.0-beta.19）　更新日期：2027-01-01</p>
+
+  <div class="box">
+    <strong>先看这里：</strong>下载并解压主程序后，双击 <code>start.bat</code>；首次使用在界面「语音模型」里下载或导入模型，再点左上「添加目录」选择视频文件夹。遇到问题可在本页下方找到排查方法，或通过 <a href="https://github.com/hanbo79/videokb/issues">GitHub Issues</a> / 邮件 <a href="mailto:support@zepora.cn">support@zepora.cn</a> 反馈。
+  </div>
+
+  <h2>1. 快速上手</h2>
+  <table>
+    <tr><th>步骤</th><th>做什么</th><th>注意</th></tr>
+    <tr><td>1</td><td>把整个压缩包解压到任意目录（建议 D 盘等空间较大的盘）</td><td>不要只复制其中某个文件，路径可含中文和空格</td></tr>
+    <tr><td>2</td><td>双击 <code>start.bat</code></td><td>首次启动会自动创建本地数据库；浏览器会自动打开 <code>http://127.0.0.1:8010/</code></td></tr>
+    <tr><td>3</td><td>在「语音模型」面板选择 <code>small</code>（推荐，约 202MB）、<code>base</code>（约 61MB）或 <code>tiny</code>（约 33MB），点「下载」或「导入本地模型包」</td><td>主程序不内置模型；只有点「下载」时才联网，导入本地模型包全程离线可用</td></tr>
+    <tr><td>4</td><td>点左上「添加目录」，选择存放视频的文件夹；展开目录勾选视频后点「处理选中」</td><td>可添加多个目录，支持子目录；视频就地读取，不复制不移动</td></tr>
+    <tr><td>5</td><td>处理完成后在搜索框输入关键词，点击结果跳到对应时间点</td><td>当前按识别出的原文做关键词匹配，建议输入视频里实际说过的词</td></tr>
+  </table>
+  <p class="muted">系统要求：Windows 10 / 11 64 位；内存 8GB 及以上（推荐 16GB）；可用磁盘空间 5GB 以上；浏览器使用 Edge 或 Chrome（Chromium 90+）。详情见 <a href="index.html#how">首页「四步用起来」</a>与 <a href="index.html#faq">常见问题</a>。</p>
+
+  <h2>2. 常见问题排查</h2>
+
+  <details>
+    <summary>双击 start.bat 提示「Windows 已保护你的电脑」或「未知发布者」</summary>
+    <p>内测版尚未做代码签名，Windows SmartScreen 会给出提示。点击「更多信息」→「仍要运行」即可。请只从官网 <a href="https://zepora.cn/">zepora.cn</a>、GitHub Releases 或官网注明的百度网盘镜像下载，并用页面公布的 SHA256 校验文件。</p>
+  </details>
+
+  <details>
+    <summary>浏览器没有自动打开，或页面打不开</summary>
+    <ul>
+      <li>手动打开 Edge / Chrome，在地址栏输入 <code>http://127.0.0.1:8010/</code> 并回车；</li>
+      <li>确认启动器窗口已经显示启动完成（首次启动可能需要数秒到数十秒）；</li>
+      <li>检查安全软件是否拦截了本地端口；</li>
+      <li>如果提示端口上有其他程序或另一个 Zepora 实例在运行，请先关闭占用 8010 端口的程序，或到旧版本目录双击 <code>stop.bat</code> 停止旧服务后再启动。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>如何停止、重启或彻底卸载？</summary>
+    <ul>
+      <li>停止：双击 <code>stop.bat</code>（仅关闭 <code>start.bat</code> 的黑色窗口不会停止后台服务）；</li>
+      <li>重启：再次双击 <code>start.bat</code>；</li>
+      <li>卸载/清除数据：先运行 <code>stop.bat</code>，再删除整个软件文件夹。数据库、音轨、模型与日志会一并清除；你添加目录里的原视频不会被删除。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>模型下载慢、失败，或无法开始处理</summary>
+    <ul>
+      <li>未安装并激活模型时不能开始处理：打开「语音模型」面板，确认列表里有一个模型显示已安装/当前使用；</li>
+      <li>下载慢或失败时，可到首页下载对应的模型包 zip（<code>small</code> / <code>base</code> / <code>tiny</code>，也可用百度网盘镜像），再在面板点「导入本地模型包」；</li>
+      <li>下载支持断点续传与 SHA256 校验；如校验失败，请重新下载模型包；</li>
+      <li>模型装好后，处理、搜索与导出全程不需要联网。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>视频处理很慢</summary>
+    <p>语音识别在本机 CPU 上运行，速度约为视频时长的 7–8 倍，即 1 小时视频大约需要 8 分钟。长视频会按 5 分钟分片处理，底部状态栏会显示阶段、百分比与分片进度。处理时请保持电脑接通电源，不要重复提交同一个视频；可先用较短的视频测试流程。</p>
+  </details>
+
+  <details>
+    <summary>搜索不到想找的内容</summary>
+    <ul>
+      <li>当前版本只按语音识别出的原文做关键词匹配，不支持同义改写、语义检索与画面文字识别，请尽量输入视频里实际说过的词；</li>
+      <li>确认视频状态为「可搜索」（已处理完成）；</li>
+      <li>识别文本可能有错字或漏字，可尝试换用 <code>small</code> 模型重新处理；</li>
+      <li>可勾选「只搜当前视频」或取消勾选搜索全部已处理视频。</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>视频没有声音、格式不支持或无法播放</summary>
+    <ul>
+      <li>无音轨的视频无法做语音识别，会给出失败提示；</li>
+      <li>标准格式为 mp4 / mkv / mov 等常见格式，可通过随包 LGPL FFmpeg 读取；不常见的封装格式可先转为 mp4；</li>
+      <li>MP4（H.264/AAC）可直接播放；HEVC 是否可播放取决于系统是否安装了对应解码扩展；</li>
+      <li>浏览器使用 Windows 10/11 的 Edge 或 Chrome（Chromium 90+）；Firefox 未正式验证，不支持 IE，未适配手机浏览器与 Safari。</li>
+    </ul>
+  </details>
+
+  <h2 id="feedback">3. 反馈问题（Bug / 安装使用问题）</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>方式 A：GitHub Issues（推荐）</h3>
+      <p>适合方便使用 GitHub 的用户，可以直接贴日志和截图，进度可追踪。</p>
+      <p><a class="btn" href="https://github.com/hanbo79/videokb/issues/new?template=bug_report.yml">提交问题反馈</a></p>
+      <p class="muted">需要 GitHub 账号；请勿在公开 Issue 中上传含个人隐私的视频、字幕、路径或密钥。</p>
+    </div>
+    <div class="card">
+      <h3>方式 B：邮件（无需注册）</h3>
+      <p>不方便使用 GitHub 时，请发送到 <a href="mailto:support@zepora.cn">support@zepora.cn</a>，可使用下方模板。</p>
+      <p><a class="btn secondary" href="mailto:support@zepora.cn?subject=%E6%B3%BD%E7%8F%80%E5%86%85%E6%B5%8B%E9%97%AE%E9%A2%98%E5%8F%8D%E9%A6%88">写邮件反馈</a></p>
+      <p class="muted">邮件由个人开发者查看回复，非实时客服；请勿附带不愿公开的视频内容与敏感信息。</p>
+    </div>
+  </div>
+
+  <h3>反馈问题请尽量附带</h3>
+  <ul>
+    <li>Windows 版本与内存（例如 Windows 11 64 位 / 16GB）；</li>
+    <li>软件版本号（见界面顶部或目录内 <code>VERSION</code> 文件）；</li>
+    <li>在哪一步遇到问题：解压/启动、页面/端口、模型下载/导入、添加目录/导入视频、语音识别处理、搜索/跳转、导出、停止/重启；</li>
+    <li>具体现象与复现步骤：做了什么、期望什么、实际发生了什么；有截图更好；</li>
+    <li>视频情况（可选）：时长、格式、是否有音轨、处理耗时；</li>
+    <li>搜索词与命中情况（可选）：搜了什么词、前几条结果里有没有要找的那一段；</li>
+    <li>日志：<code>data/api.log</code> 末尾几十行（删除其中可能包含的私人路径后粘贴）。</li>
+  </ul>
+
+  <pre id="mail-template">主题：泽珀内测问题反馈
+Windows 版本与内存：
+软件版本：（如 v0.2.0-beta.19）
+在哪一步遇到问题：
+问题描述（做了什么、期望什么、实际发生了什么）：
+复现步骤：
+视频情况（可选：时长/格式/是否有音轨/处理耗时）：
+搜索词与命中情况（可选）：
+data/api.log 末尾内容（可选）：</pre>
+  <p><button class="btn secondary" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(document.getElementById('mail-template').innerText).then(()=>{this.textContent='已复制';})">复制邮件模板</button></p>
+
+  <h2>4. 提交需求 / 功能建议</h2>
+  <p>欢迎告诉我们你希望泽珀增加什么能力或改进什么体验。请说明<strong>你的使用场景</strong>（例如网课、会议录像、访谈素材）和<strong>现在遇到的问题</strong>，以及你希望软件怎么帮你；不要求写出实现方案。</p>
+  <div class="grid">
+    <div class="card">
+      <h3>GitHub 需求模板</h3>
+      <p>适合可公开讨论的需求，其他人也可以补充场景或投票。</p>
+      <p><a class="btn" href="https://github.com/hanbo79/videokb/issues/new?template=feature_request.yml">提交功能建议</a></p>
+    </div>
+    <div class="card">
+      <h3>邮件提交需求</h3>
+      <p>发送到 <a href="mailto:support@zepora.cn?subject=%E6%B3%BD%E7%8F%80%E5%8A%9F%E8%83%BD%E5%BB%BA%E8%AE%AE">support@zepora.cn</a>，主题写「功能建议」，说明使用场景与期望效果即可。</p>
+    </div>
+  </div>
+  <div class="box">
+    <strong>当前不计划做的方向（避免你白等）：</strong>生成式问答/聊天、上传视频到云端、云端同步、多用户/手机访问、绕过或破解付费/授权。当前版本是本地视频语音检索工具，只做关键词匹配与时间点跳转；后续会优先根据反馈改进检索准确度、处理速度与易用性。
+  </div>
+
+  <h2>5. 反馈如何处理</h2>
+  <ul>
+    <li>本项目由个人开发者维护，内测阶段不承诺固定响应时限，但会定期查看 Issues 与 <code>support@zepora.cn</code> 邮件；</li>
+    <li>问题反馈与需求建议会记录并在后续版本中评估；是否采纳取决于使用场景是否普遍、实现成本与产品边界；</li>
+    <li>反馈前请先看 <a href="index.html#faq">常见问题</a> 与 <a href="privacy.html">隐私政策</a>；涉及隐私的问题可发 <a href="mailto:privacy@zepora.cn">privacy@zepora.cn</a>；</li>
+    <li>提交反馈即表示你同意开发者仅为排查问题与改进产品使用你主动提供的内容；请不要提供不必要的个人信息、密钥或他人隐私内容。</li>
+  </ul>
+
+  <footer class="muted" style="margin-top:36px;border-top:1px solid #272b38;padding-top:18px;">
+    泽珀 Zepora · 本地视频知识库 · <a href="index.html">首页</a> · <a href="index.html#download">下载</a> · <a href="privacy.html">隐私政策与数据流向</a> · <a href="eula.html">用户协议（EULA）</a><br>
+    问题反馈：<a href="https://github.com/hanbo79/videokb/issues">GitHub Issues</a> · <a href="mailto:support@zepora.cn">support@zepora.cn</a>　其他联系：<a href="mailto:hi@zepora.cn">hi@zepora.cn</a>
+  </footer>
+</div>
+</body>
+</html>

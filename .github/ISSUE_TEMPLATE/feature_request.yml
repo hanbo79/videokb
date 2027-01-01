@@ -1,0 +1,58 @@
+name: 功能建议 / 需求
+description: 说明你的使用场景，以及希望泽珀增加或改进的能力
+title: "[需求] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢建议！请重点说明**使用场景**与**当前遇到的问题**，不要求写实现方案。
+        提交前可先看[帮助与反馈](https://zepora.cn/help.html)中的产品边界说明。
+  - type: dropdown
+    id="scene"
+    attributes:
+      label: 使用场景
+      options:
+        - 网课 / 考研 / 考证学习
+        - 公司培训 / 会议录像
+        - 公开课 / 讲座 / 访谈
+        - 个人素材库 / 自媒体
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id="problem"
+    attributes:
+      label: 现在遇到的问题
+      description: 你现在的做法是什么，哪里不方便或做不到
+      placeholder: 我只记得视频里说过某句话，但关键词和原文不完全一样，搜不到……
+    validations:
+      required: true
+  - type: textarea
+    id="idea"
+    attributes:
+      label: 希望增加或改进什么
+      description: 描述期望的效果即可，不必写技术实现
+      placeholder: 希望能支持同义说法搜索，或者搜索时给出相近的结果……
+    validations:
+      required: true
+  - type: textarea
+    id="workaround"
+    attributes:
+      label: 现在有没有临时替代办法（可选）
+      description: 例如先导出 TXT 再手工查找、换用 small 模型重新处理等
+  - type: dropdown
+    id="priority"
+    attributes:
+      label: 对你的重要程度
+      options:
+        - 很需要，影响日常使用
+        - 有更好，能明显省时间
+        - 只是想法，先记录
+    validations:
+      required: true
+  - type: input
+    id="contact"
+    attributes:
+      label: 是否愿意在后续版本中协助验证（可选）
+      description: 可留 GitHub 用户名或邮箱；也可不填，直接在 Issue 中回复
