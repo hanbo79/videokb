@@ -4,7 +4,7 @@
 
 - 官网：https://zepora.cn/
 - 下载：https://github.com/hanbo79/videokb/releases/latest
-- 语音模型包：https://zepora.cn/models/ （或 Releases 的 models-v1）
+- 语音模型包：https://zepora.cn/models/ （或 Releases 的 models-v2）
 - 帮助与反馈：https://zepora.cn/help.html
 - 问题反馈：https://github.com/hanbo79/videokb/issues （Bug 与功能建议均有模板；也可发邮件 support@zepora.cn）
 - 隐私政策：https://zepora.cn/privacy.html
