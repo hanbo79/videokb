@@ -49,27 +49,27 @@
   </nav>
 
   <h1>帮助与反馈</h1>
-  <p class="muted">适用产品：泽珀 Zepora Windows 便携版（当前 v0.2.0-beta.23）　更新日期：2027-01-02</p>
+  <p class="muted">适用产品：泽珀 Zepora Windows 便携版（当前 v0.2.0-beta.27）　更新日期：2027-01-02</p>
 
   <div class="box">
-    <strong>先看这里：</strong>下载并解压主程序后，双击 <code>start.bat</code>；首次使用在界面「语音模型」里下载或导入模型，再点左上「添加目录」选择视频文件夹。遇到问题可在本页下方找到排查方法，或通过 <a href="https://github.com/hanbo79/videokb/issues">GitHub Issues</a> / 邮件 <a href="mailto:support@zepora.cn">support@zepora.cn</a> 反馈。
+    <strong>先看这里：</strong>下载并解压主程序后，双击 <code>start_window.bat</code> 打开桌面窗口（也可双击 <code>start-web.bat</code> 使用浏览器模式）；首次使用在界面「语音模型」里下载或导入模型，再点左上「添加目录」选择视频文件夹。遇到问题可在本页下方找到排查方法，或通过 <a href="https://github.com/hanbo79/videokb/issues">GitHub Issues</a> / 邮件 <a href="mailto:support@zepora.cn">support@zepora.cn</a> 反馈。
   </div>
 
   <h2>1. 快速上手</h2>
   <table>
     <tr><th>步骤</th><th>做什么</th><th>注意</th></tr>
     <tr><td>1</td><td>把整个压缩包解压到任意目录（建议 D 盘等空间较大的盘）</td><td>不要只复制其中某个文件，路径可含中文和空格</td></tr>
-    <tr><td>2</td><td>双击 <code>start.bat</code></td><td>首次启动会自动创建本地数据库；浏览器会自动打开 <code>http://127.0.0.1:8010/</code></td></tr>
+    <tr><td>2</td><td>双击 <code>start_window.bat</code>（桌面窗口，推荐）或 <code>start-web.bat</code>（浏览器模式）</td><td>首次启动会自动创建本地数据库；桌面窗口需 WebView2（Windows 11 已自带），浏览器模式会自动打开 <code>http://127.0.0.1:8010/</code></td></tr>
     <tr><td>3</td><td>在「语音模型」面板选择 <code>small</code>（推荐，约 202MB）、<code>base</code>（约 61MB）或 <code>tiny</code>（约 33MB），点「下载」或「导入本地模型包」</td><td>主程序不内置模型；只有点「下载」时才联网，导入本地模型包全程离线可用</td></tr>
     <tr><td>4</td><td>点左上「添加目录」，选择存放视频的文件夹；展开目录勾选视频后点「处理选中」</td><td>可添加多个目录，支持子目录；视频就地读取，不复制不移动</td></tr>
     <tr><td>5</td><td>处理完成后在搜索框输入关键词，点击结果跳到对应时间点</td><td>当前按识别出的原文做关键词匹配，建议输入视频里实际说过的词</td></tr>
   </table>
-  <p class="muted">系统要求：Windows 10 / 11 64 位；内存 8GB 及以上（推荐 16GB）；可用磁盘空间 5GB 以上；浏览器使用 Edge 或 Chrome（Chromium 90+）。详情见 <a href="index.html#how">首页「四步用起来」</a>与 <a href="index.html#faq">常见问题</a>。</p>
+  <p class="muted">系统要求：Windows 10 / 11 64 位；内存 8GB 及以上（推荐 16GB）；可用磁盘空间 5GB 以上；桌面窗口需 Microsoft Edge WebView2 运行时，浏览器模式使用 Edge 或 Chrome（Chromium 90+）。详情见 <a href="index.html#how">首页「四步用起来」</a>与 <a href="index.html#faq">常见问题</a>。</p>
 
   <h2>2. 常见问题排查</h2>
 
   <details>
-    <summary>双击 start.bat 提示「Windows 已保护你的电脑」或「未知发布者」</summary>
+    <summary>双击 start_window.bat 或 start-web.bat 提示「Windows 已保护你的电脑」或「未知发布者」</summary>
     <p>内测版尚未做代码签名，Windows SmartScreen 会给出提示。点击「更多信息」→「仍要运行」即可。请只从官网 <a href="https://zepora.cn/">zepora.cn</a>、GitHub Releases 或官网注明的百度网盘镜像下载，并用页面公布的 SHA256 校验文件。</p>
   </details>
 
@@ -86,9 +86,9 @@
   <details>
     <summary>如何停止、重启或彻底卸载？</summary>
     <ul>
-      <li>停止：双击 <code>stop.bat</code>（仅关闭 <code>start.bat</code> 的黑色窗口不会停止后台服务）；</li>
-      <li>重启：再次双击 <code>start.bat</code>；</li>
-      <li>卸载/清除数据：先运行 <code>stop.bat</code>，再删除整个软件文件夹。数据库、音轨、模型与日志会一并清除；你添加目录里的原视频不会被删除。</li>
+      <li>桌面版：关闭窗口默认最小化到系统托盘，处理任务继续运行；要彻底停止，请右键托盘图标选择「退出」。如果正在处理视频会先确认。</li>
+      <li>浏览器模式：关闭启动器黑色窗口不会停止后台服务，停止请双击 <code>stop.bat</code>；再次双击 <code>start-web.bat</code> 重启。</li>
+      <li>卸载/清除数据：先退出桌面版或运行 <code>stop.bat</code>，再删除整个软件文件夹。数据库、音轨、模型与日志会一并清除；你添加目录里的原视频不会被删除。</li>
     </ul>
   </details>
 
@@ -156,7 +156,7 @@
 
   <pre id="mail-template">主题：泽珀内测问题反馈
 Windows 版本与内存：
-软件版本：（如 v0.2.0-beta.23）
+软件版本：（如 v0.2.0-beta.27）
 在哪一步遇到问题：
 问题描述（做了什么、期望什么、实际发生了什么）：
 复现步骤：
