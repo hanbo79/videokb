@@ -54,6 +54,14 @@
   th, td { border-bottom:1px solid var(--line); padding: 10px 8px; text-align:left; vertical-align: top; }
   th { color: var(--muted); font-weight:500; }
   ul { color: var(--muted); font-size: 14px; }
+  .tabs { margin-top: 18px; }
+  .tab-nav { display:flex; gap:8px; flex-wrap:wrap; border-bottom:1px solid var(--line); }
+  .tab-btn { background:transparent; border:1px solid transparent; border-bottom:none; color:var(--muted); padding:10px 16px; border-radius:8px 8px 0 0; cursor:pointer; font-family:inherit; font-size:14px; }
+  .tab-btn:hover { color:var(--text); background:#151821; }
+  .tab-btn.active { color:#fff; background:var(--panel); border-color:var(--line); margin-bottom:-1px; padding-bottom:11px; font-weight:600; }
+  .tab-panel { display:none; background:var(--panel); border:1px solid var(--line); border-top:none; border-radius:0 0 12px 12px; padding:18px; }
+  .tab-panel.active { display:block; }
+  .tab-panel .meta:last-child { margin-bottom:0; }
 </style>
 </head>
 <body>
@@ -150,22 +158,31 @@
       当前为 <strong>v0.2.0-beta.23 内测版</strong>：主程序约 151MB，语音模型单独选择下载或导入；暂未做代码签名，Windows 可能提示“未知发布者 / 已保护你的电脑”，请点击「更多信息」→「仍要运行」。
       首次使用遇到问题可查看 <a href="help.html">帮助与反馈</a>；内测版优先面向反馈问题的种子用户，功能会持续更新。
     </div>
-    <p style="margin-top:18px;">
-      <a class="btn" href="https://github.com/hanbo79/videokb/releases/latest">从 GitHub Releases 下载</a>
-      <a class="btn secondary" href="#mirror">网盘镜像</a>
-      <a class="btn secondary" href="#models">语音模型包</a>
-    </p>
-    <p class="meta">主程序包：<code>Zepora-v0.2.0-beta.23-win-x64.zip</code>（约 151MB，解压后约 0.5GB）。</p>
-    <p class="meta" id="mirror">网盘镜像：<a href="https://pan.baidu.com/s/1SeNNb8ixH6ypjkjQS1_bjQ?pwd=c6ew">百度网盘</a>（提取码：<code>c6ew</code>，长期有效；已同步 v0.2.0-beta.23 主程序与 v1 模型包及校验文件，校验和以本页为准）。</p>
-
-    <h3 id="models">语音模型包（与主程序分开下载）</h3>
-    <table>
-      <tr><th>模型</th><th>说明</th><th>大小</th><th>下载</th></tr>
-      <tr><td><code>small</code>（推荐）</td><td>中文识别效果好，默认推荐；适合大多数用户</td><td>约 202MB</td><td><a href="https://zepora.cn/models/Zepora-model-small-int8-v1.zip">Zepora-model-small-int8-v1.zip</a></td></tr>
-      <tr><td><code>base</code></td><td>体积更小、速度更快，中文准确率略低于 small</td><td>约 61MB</td><td><a href="https://zepora.cn/models/Zepora-model-base-int8-v1.zip">Zepora-model-base-int8-v1.zip</a></td></tr>
-      <tr><td><code>tiny</code>（不推荐）</td><td>体积最小、速度最快，中文识别效果明显较弱，仅建议低配置设备试用</td><td>约 33MB</td><td><a href="https://zepora.cn/models/Zepora-model-tiny-int8-v1.zip">Zepora-model-tiny-int8-v1.zip</a></td></tr>
-    </table>
-    <p class="meta">也可以在软件界面点「语音模型」直接下载（支持断点续传与进度显示）；已下载 zip 的用户可在界面点「导入本地模型包」。模型下载地址默认为 <code>https://zepora.cn/models/</code>，文件同时备份在 <a href="https://github.com/hanbo79/videokb/releases/tag/resources">GitHub Release（resources）</a>；模型包文件名带版本号，请使用当前主程序界面提示的版本。</p>
+    <div class="tabs">
+      <div class="tab-nav" role="tablist" aria-label="下载方式">
+        <button class="tab-btn active" id="tab-btn-github" data-tab="tab-github" role="tab" aria-selected="true" aria-controls="tab-github">GitHub Releases 下载</button>
+        <button class="tab-btn" id="tab-btn-netdisk" data-tab="tab-netdisk" role="tab" aria-selected="false" aria-controls="tab-netdisk" tabindex="-1">网盘镜像</button>
+        <button class="tab-btn" id="tab-btn-models" data-tab="tab-models" role="tab" aria-selected="false" aria-controls="tab-models" tabindex="-1">语音模型包</button>
+      </div>
+      <div class="tab-panel active" id="tab-github" role="tabpanel" aria-labelledby="tab-btn-github">
+        <p style="margin:0 0 12px;"><a class="btn" href="https://github.com/hanbo79/videokb/releases/download/v0.2.0-beta.23/Zepora-v0.2.0-beta.23-win-x64.zip">下载主程序（约 151MB）</a></p>
+        <p class="meta" style="margin-top:0;">主程序包：<code>Zepora-v0.2.0-beta.23-win-x64.zip</code>（158,083,079 字节，解压后约 0.5GB）。校验文件：<a href="https://github.com/hanbo79/videokb/releases/download/v0.2.0-beta.23/SHA256SUMS.txt">SHA256SUMS.txt</a>。GitHub Release 页面的附件在底部 <strong>Assets</strong> 区，也可以 <a href="https://github.com/hanbo79/videokb/releases/tag/v0.2.0-beta.23">打开 Release 页面</a>查看。</p>
+      </div>
+      <div class="tab-panel" id="tab-netdisk" role="tabpanel" aria-labelledby="tab-btn-netdisk">
+        <p style="margin:0 0 12px;"><a class="btn" href="https://pan.baidu.com/s/1SeNNb8ixH6ypjkjQS1_bjQ?pwd=c6ew" target="_blank" rel="noopener">打开百度网盘分享</a></p>
+        <p class="meta" style="margin-top:0;">提取码：<code>c6ew</code>，长期有效；已同步 v0.2.0-beta.23 主程序、v1 模型包及校验文件，校验和以本页为准。</p>
+      </div>
+      <div class="tab-panel" id="tab-models" role="tabpanel" aria-labelledby="tab-btn-models">
+        <p class="meta" style="margin:0 0 12px;">语音模型包与主程序分开下载（当前版本绑定 v1）：</p>
+        <table>
+          <tr><th>模型</th><th>说明</th><th>大小</th><th>下载</th></tr>
+          <tr><td><code>small</code>（推荐）</td><td>中文识别效果好，默认推荐；适合大多数用户</td><td>约 202MB</td><td><a href="https://zepora.cn/models/Zepora-model-small-int8-v1.zip">Zepora-model-small-int8-v1.zip</a></td></tr>
+          <tr><td><code>base</code></td><td>体积更小、速度更快，中文准确率略低于 small</td><td>约 61MB</td><td><a href="https://zepora.cn/models/Zepora-model-base-int8-v1.zip">Zepora-model-base-int8-v1.zip</a></td></tr>
+          <tr><td><code>tiny</code>（不推荐）</td><td>体积最小、速度最快，中文识别效果明显较弱，仅建议低配置设备试用</td><td>约 33MB</td><td><a href="https://zepora.cn/models/Zepora-model-tiny-int8-v1.zip">Zepora-model-tiny-int8-v1.zip</a></td></tr>
+        </table>
+        <p class="meta">也可以在软件界面点「语音模型」直接下载（支持断点续传与进度显示）；已下载 zip 的用户可在界面点「导入本地模型包」。模型下载地址默认为 <code>https://zepora.cn/models/</code>，文件同时备份在 <a href="https://github.com/hanbo79/videokb/releases/tag/resources">GitHub Release（resources）</a>；模型包文件名带版本号，请使用当前主程序界面提示的版本。</p>
+      </div>
+    </div>
 
     <h3>v0.2.0-beta.23 更新内容</h3>
     <ul>
@@ -208,5 +225,38 @@
     问题反馈：<a href="https://github.com/hanbo79/videokb/issues">GitHub Issues</a> · <a href="mailto:support@zepora.cn">support@zepora.cn</a>　联系：<a href="mailto:hi@zepora.cn">hi@zepora.cn</a>
   </footer>
 </div>
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab-btn'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.tab-panel'));
+  function activate(id, updateHash) {
+    if (!document.getElementById(id)) return;
+    tabs.forEach(function (btn) {
+      var on = btn.dataset.tab === id;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function (panel) {
+      panel.classList.toggle('active', panel.id === id);
+    });
+    if (updateHash) history.replaceState(null, '', '#' + id);
+  }
+  tabs.forEach(function (btn, idx) {
+    btn.addEventListener('click', function () { activate(btn.dataset.tab, true); });
+    btn.addEventListener('keydown', function (e) {
+      var next = null;
+      if (e.key === 'ArrowRight') next = tabs[(idx + 1) % tabs.length];
+      else if (e.key === 'ArrowLeft') next = tabs[(idx - 1 + tabs.length) % tabs.length];
+      else if (e.key === 'Home') next = tabs[0];
+      else if (e.key === 'End') next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); next.focus(); activate(next.dataset.tab, true); }
+    });
+  });
+  var hash = (location.hash || '').replace('#', '');
+  var alias = { mirror: 'tab-netdisk', models: 'tab-models', 'tab-github': 'tab-github', 'tab-netdisk': 'tab-netdisk', 'tab-models': 'tab-models' };
+  if (alias[hash]) activate(alias[hash], false);
+})();
+</script>
 </body>
 </html>
