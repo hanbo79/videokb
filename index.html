@@ -84,7 +84,7 @@
       <a class="btn" href="#download">免费下载 Windows 版</a>
       <a class="btn secondary" href="#how">先看看怎么用</a>
     </div>
-    <div class="meta">v0.2.0-beta.23 · Windows 10/11 64 位 · 主程序约 151MB（语音模型另选，约 33–202MB）· 本地运行，不上传视频</div>
+    <div class="meta">v0.2.0-beta.27 · Windows 10/11 64 位 · 主程序约 159MB（语音模型另选，约 33–202MB）· 本地运行，不上传视频</div>
   </div>
 
   <div class="demo">
@@ -144,8 +144,8 @@
   <section id="how">
     <h2>四步用起来</h2>
     <div class="steps">
-      <div class="step"><strong>下载并解压</strong>：解压到空间较大的盘（建议 D 盘），主程序约 151MB，无需安装 Python / Docker / 数据库 / FFmpeg。</div>
-      <div class="step"><strong>双击 <code>start.bat</code>，选择语音模型</strong>：浏览器自动打开页面。推荐 <code>small</code>（约 202MB），也可选 <code>base</code>（约 61MB）或 <code>tiny</code>（约 33MB）；下载慢时可到下方下载模型包，再在界面里「导入本地模型包」。</div>
+      <div class="step"><strong>下载并解压</strong>：解压到空间较大的盘（建议 D 盘），主程序约 159MB，无需安装 Python / Docker / 数据库 / FFmpeg。</div>
+      <div class="step"><strong>双击 <code>start_window.bat</code>，选择语音模型</strong>：打开桌面窗口（需 WebView2，Windows 11 已自带）；也可以双击 <code>start-web.bat</code> 用浏览器打开。推荐 <code>small</code>（约 202MB），也可选 <code>base</code>（约 61MB）或 <code>tiny</code>（约 33MB）；下载慢时可到下方下载模型包，再在界面里「导入本地模型包」。</div>
       <div class="step"><strong>添加视频目录</strong>：点左上「添加目录」选择存放视频的文件夹（可添加多个），展开即可看到目录及子目录里的视频；勾选后点「处理选中」，或单条点「开始处理」。</div>
       <div class="step"><strong>搜索并跳转</strong>：输入关键词，点击结果直接跳到那一刻；底部状态栏显示处理进度。已完成视频支持「重新处理」，处理期间旧内容仍可搜索。</div>
     </div>
@@ -155,7 +155,7 @@
   <section id="download">
     <h2>下载</h2>
     <div class="note">
-      当前为 <strong>v0.2.0-beta.23 内测版</strong>：主程序约 151MB，语音模型单独选择下载或导入；暂未做代码签名，Windows 可能提示“未知发布者 / 已保护你的电脑”，请点击「更多信息」→「仍要运行」。
+      当前为 <strong>v0.2.0-beta.27 内测版</strong>：主程序约 159MB，语音模型单独选择下载或导入；暂未做代码签名，Windows 可能提示“未知发布者 / 已保护你的电脑”，请点击「更多信息」→「仍要运行」。
       首次使用遇到问题可查看 <a href="help.html">帮助与反馈</a>；内测版优先面向反馈问题的种子用户，功能会持续更新。
     </div>
     <div class="tabs">
@@ -165,12 +165,12 @@
         <button class="tab-btn" id="tab-btn-models" data-tab="tab-models" role="tab" aria-selected="false" aria-controls="tab-models" tabindex="-1">语音模型包</button>
       </div>
       <div class="tab-panel active" id="tab-github" role="tabpanel" aria-labelledby="tab-btn-github">
-        <p style="margin:0 0 12px;"><a class="btn" href="https://github.com/hanbo79/videokb/releases/download/v0.2.0-beta.23/Zepora-v0.2.0-beta.23-win-x64.zip">下载主程序（约 151MB）</a></p>
-        <p class="meta" style="margin-top:0;">主程序包：<code>Zepora-v0.2.0-beta.23-win-x64.zip</code>（158,083,079 字节，解压后约 0.5GB）。校验文件：<a href="https://github.com/hanbo79/videokb/releases/download/v0.2.0-beta.23/SHA256SUMS.txt">SHA256SUMS.txt</a>。GitHub Release 页面的附件在底部 <strong>Assets</strong> 区，也可以 <a href="https://github.com/hanbo79/videokb/releases/tag/v0.2.0-beta.23">打开 Release 页面</a>查看。</p>
+        <p style="margin:0 0 12px;"><a class="btn" href="https://github.com/hanbo79/videokb/releases/download/v0.2.0-beta.27/Zepora-v0.2.0-beta.27-win-x64.zip">下载主程序（约 159MB）</a></p>
+        <p class="meta" style="margin-top:0;">主程序包：<code>Zepora-v0.2.0-beta.27-win-x64.zip</code>（166,665,734 字节，解压后约 0.5GB）。校验文件：<a href="https://github.com/hanbo79/videokb/releases/download/v0.2.0-beta.27/SHA256SUMS.txt">SHA256SUMS.txt</a>。GitHub Release 页面的附件在底部 <strong>Assets</strong> 区，也可以 <a href="https://github.com/hanbo79/videokb/releases/tag/v0.2.0-beta.27">打开 Release 页面</a>查看。</p>
       </div>
       <div class="tab-panel" id="tab-netdisk" role="tabpanel" aria-labelledby="tab-btn-netdisk">
         <p style="margin:0 0 12px;"><a class="btn" href="https://pan.baidu.com/s/1SeNNb8ixH6ypjkjQS1_bjQ?pwd=c6ew" target="_blank" rel="noopener">打开百度网盘分享</a></p>
-        <p class="meta" style="margin-top:0;">提取码：<code>c6ew</code>，长期有效；已同步 v0.2.0-beta.23 主程序、v1 模型包及校验文件，校验和以本页为准。</p>
+        <p class="meta" style="margin-top:0;">提取码：<code>c6ew</code>，长期有效；已同步 v0.2.0-beta.27 主程序、v1 模型包及校验文件，校验和以本页为准。</p>
       </div>
       <div class="tab-panel" id="tab-models" role="tabpanel" aria-labelledby="tab-btn-models">
         <p class="meta" style="margin:0 0 12px;">语音模型包与主程序分开下载（当前版本绑定 v1）：</p>
@@ -184,21 +184,20 @@
       </div>
     </div>
 
-    <h3>v0.2.0-beta.23 更新内容</h3>
+    <h3>v0.2.0-beta.27 更新内容</h3>
     <ul>
-      <li><strong>发布机制重构</strong>：主程序与语音模型独立发布、主程序绑定模型版本。主程序包内新增绑定清单，软件内只按绑定版本下载、导入与校验模型，不再依赖“最新版”。</li>
-      <li><strong>模型包按版本管理</strong>：模型包文件名带版本号（本版本绑定 <code>v1</code>），安装后记录版本；本地为旧版本时界面提示「需下载 v1」，导入其它版本的模型包会明确提示所需版本。</li>
-      <li><strong>模型独立更新</strong>：后续模型内容更新将发布为 <code>v2</code>、<code>v3</code>…（独立于主程序版本），由新版主程序绑定新版本；已发布模型包不可覆盖。</li>
-      <li><strong>资源存储调整</strong>：模型包统一发布到 GitHub Release <code>resources</code>（长期只增不改），<code>zepora.cn/models/*</code> 重定向到该 Release 附件。</li>
-      <li><strong>旧版本下线（不向前兼容）</strong>：旧版主程序与旧模型包（<code>models-v1</code>、<code>models-v2</code>）不再提供下载；旧版本内置的模型校验和与本次重新打包的 v1 模型包不一致，请使用本版本配套模型包。</li>
-      <li><strong>延续 v0.2.0-beta.22 的能力</strong>：软件内「帮助」「关于」页面、随包用户协议与隐私政策、视频目录树（多目录、子目录、原地读取）、SQLite 本地数据库、长视频 5 分钟分片、底部处理进度状态栏与原子重新处理、SRT / VTT / TXT / JSON / CSV 导出。</li>
-      <li><strong>已知限制</strong>：仍只按语音识别文本做关键词匹配（同义改写与画面文字搜索后续提供）；暂不支持字幕轨导入、多用户与手机访问；未做代码签名。</li>
+      <li><strong>Windows 桌面窗口模式</strong>：双击 <code>start_window.bat</code> 打开桌面窗口，关闭后最小化到系统托盘，处理任务继续运行；托盘菜单支持恢复主窗口、在浏览器打开与退出。仍保留 <code>start-web.bat</code> 浏览器模式，两种方式共用本地服务与数据。</li>
+      <li><strong>模型下载遵循系统代理</strong>：不再强制绕过系统代理，修复浏览器能下载、软件内下载超时的问题；本地回环接口仍不走代理。</li>
+      <li><strong>视频目录展开修复</strong>：修复添加目录后文件列表因未登记视频状态为空而中断的问题；目录整行均可点击展开/收起，添加目录后自动展开并加载文件列表。</li>
+      <li><strong>模型与主程序独立发布</strong>：本版本继续绑定 <code>v1</code> 语音模型包，软件内按绑定版本下载、导入与校验，不向前兼容旧模型包。</li>
+      <li><strong>既有能力</strong>：多目录树与子目录、原地读取、SQLite 本地数据库、长视频 5 分钟分片、底部处理进度、原子重新处理、SRT / VTT / TXT / JSON / CSV 导出、软件内「帮助」「关于」。</li>
+      <li><strong>已知限制</strong>：仅按语音识别文本做关键词匹配；暂不支持字幕轨导入、多用户、手机访问与 GPU 加速；未做代码签名。</li>
     </ul>
-    <p class="meta">旧版主程序与旧模型包已下线，不再提供下载；请使用当前版本与配套的 v1 模型包。</p>
+    <p class="meta">旧版 <code>v0.2.0-beta.23</code> 主程序已下线，不再提供下载；请使用当前版本与配套的 v1 模型包。</p>
 
     <h3>校验和（SHA256）</h3>
     <p class="meta">
-      主程序：<code>c3741268d7f4f08883c0ee99fb0b69cc42482a183547f1f4c7518f2ba98352f3</code>（<code>Zepora-v0.2.0-beta.23-win-x64.zip</code>）<br>
+      主程序：<code>3d393b2bb35ae7afc510b873d730ae95554ffa74b4f5a1d841e83db6ff49d5f8</code>（<code>Zepora-v0.2.0-beta.27-win-x64.zip</code>）<br>
       模型 small：<code>6900bfd7a0c1f3067766d2161916cd63f75f89818de23ff5e5121574cdf23dc6</code><br>
       模型 base：<code>f4521b33861f28c1f02d3ebd264f6d6db13232c53dc6eb769adacdc9bc4a27e3</code><br>
       模型 tiny：<code>6e1072539b69f38e1b79c53ba2860f290f312e631caa3bf7fe87abd6ee0494dc</code><br>
@@ -216,7 +215,7 @@
     <details><summary>支持多长的视频？</summary><p>没有硬性时长限制。CPU 识别约 7–8 倍速，1 小时视频约 8 分钟；长视频会按 5 分钟分片处理并在底部状态栏显示进度，建议先少量试用。</p></details>
     <details><summary>为什么搜不到同义词？</summary><p>当前版本按识别出的原文字做关键词匹配，请尽量输入视频里实际说过的词。同义改写检索、画面文字识别会在后续版本加入。</p></details>
     <details><summary>提示“Windows 已保护你的电脑”怎么办？</summary><p>内测版暂未做代码签名，点击「更多信息」→「仍要运行」即可。</p></details>
-    <details><summary>怎么卸载？</summary><p>先双击 <code>stop.bat</code> 停止服务，再删除整个文件夹即可，不写注册表、不装系统服务。你添加目录里的原视频不会被删除。</p></details>
+    <details><summary>怎么卸载？</summary><p>桌面版从系统托盘菜单选「退出」，浏览器模式先双击 <code>stop.bat</code> 停止服务，再删除整个文件夹即可，不写注册表、不装系统服务。你添加目录里的原视频不会被删除。</p></details>
     <p class="meta" style="margin-top:16px;">没找到答案，或想报告问题、提交功能建议？请查看 <a href="help.html">帮助与反馈</a>（支持 GitHub Issues 与邮件 <a href="mailto:support@zepora.cn">support@zepora.cn</a>）。</p>
   </section>
 
